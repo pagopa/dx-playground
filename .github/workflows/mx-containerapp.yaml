@@ -1,4 +1,4 @@
-name: MX Container App
+name: MX Container App Deploy
 
 # Test-only (DO NOT MERGE). BEFORE = dx@main, AFTER = dx hardening stack.
 # Redeploys an existing image tag (no build, no push): a revision no-op.
