@@ -11,26 +11,8 @@ on:
 permissions: {}
 
 jobs:
-  before:
-    name: BEFORE (dx@main)
-    permissions:
-      contents: read
-      pull-requests: write
-      id-token: write
-    uses: pagopa/dx/.github/workflows/infra_apply.yaml@main
-    secrets: inherit
-    with:
-      environment: dev
-      override_github_environment: infra-dev
-      base_path: infra/resources
-      env_vars: |
-        TF_CLI_ARGS_plan=-target=terraform_data.actions_hardening_matrix
-        TF_VAR_matrix_marker=before-1
-
   after:
     name: AFTER (dx hardening)
-    needs: before
-    if: ${{ !cancelled() }}
     permissions:
       contents: read
       pull-requests: write
@@ -42,5 +24,5 @@ jobs:
       override_github_environment: infra-dev
       base_path: infra/resources
       env_vars: |
-        TF_CLI_ARGS_plan=-target=terraform_data.actions_hardening_matrix
+        TF_CLI_ARGS_plan=-destroy -target=terraform_data.actions_hardening_matrix
         TF_VAR_matrix_marker=after-1
