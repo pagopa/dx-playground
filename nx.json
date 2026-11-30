@@ -3,13 +3,20 @@
   "defaultBase": "main",
   "targetDefaults": {
     "build": {
-      "dependsOn": ["clean", "generate", "^build"]
+      "dependsOn": [
+        "clean",
+        "generate",
+        "^build"
+      ]
     }
   },
   "release": {
-    "projects": ["hardening-release-probe"],
+    "projects": [
+      "hardening-release-probe"
+    ],
     "version": {
       "versionActions": "./tools/hardening-release-probe/version-actions.cjs"
-    }
+    },
+    "versionPlans": true
   }
 }
