@@ -1,7 +1,7 @@
 name: MX App Service
 
 # Test-only (DO NOT MERGE). BEFORE = dx@main, AFTER = dx hardening stack.
-# Deploys the to-do-webapp workspace to the playground front-end app, once per
+# Deploys the to-do-api workspace to the playground function app, once per
 # variant. disable_auto_staging_deploy=false exercises the staging auto-approve.
 on:
   push:
@@ -21,10 +21,10 @@ jobs:
     uses: pagopa/dx/.github/workflows/release-azure-appsvc-v1.yaml@main
     secrets: inherit
     with:
-      workspace_name: to-do-webapp
+      workspace_name: to-do-api
       environment: app-dev
       resource_group_name: dx-d-itn-playground-rg-01
-      web_app_name: dx-d-itn-playground-fe-app-01
+      web_app_name: dx-d-itn-playground-be-func-01
       use_private_agent: false
       disable_auto_staging_deploy: false
 
@@ -39,9 +39,9 @@ jobs:
     uses: pagopa/dx/.github/workflows/release-azure-appsvc-v1.yaml@test/actions-hardening-matrix
     secrets: inherit
     with:
-      workspace_name: to-do-webapp
+      workspace_name: to-do-api
       environment: app-dev
       resource_group_name: dx-d-itn-playground-rg-01
-      web_app_name: dx-d-itn-playground-fe-app-01
+      web_app_name: dx-d-itn-playground-be-func-01
       use_private_agent: false
       disable_auto_staging_deploy: false
