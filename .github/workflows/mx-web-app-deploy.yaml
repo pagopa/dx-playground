@@ -1,0 +1,45 @@
+name: MX Web App Deploy
+
+# Test-only (DO NOT MERGE). BEFORE = dx@main, AFTER = dx hardening stack.
+# web_app_deploy.yaml with auto_deploy_to_staging=true exercises its
+# approve_staging (permissions: {}) job.
+on:
+  push:
+    branches: [test/actions-hardening-matrix]
+    paths: [.matrix/web-app-deploy]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  before:
+    name: BEFORE (dx@main)
+    permissions:
+      contents: read
+      id-token: write
+    uses: pagopa/dx/.github/workflows/web_app_deploy.yaml@main
+    secrets: inherit
+    with:
+      workspace_name: to-do-webapp
+      environment: app-dev
+      resource_group_name: dx-d-itn-playground-rg-01
+      web_app_name: dx-d-itn-playground-fe-app-01
+      use_private_agent: false
+      auto_deploy_to_staging: true
+
+  after:
+    name: AFTER (dx hardening)
+    needs: before
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: pagopa/dx/.github/workflows/web_app_deploy.yaml@test/actions-hardening-matrix
+    secrets: inherit
+    with:
+      workspace_name: to-do-webapp
+      environment: app-dev
+      resource_group_name: dx-d-itn-playground-rg-01
+      web_app_name: dx-d-itn-playground-fe-app-01
+      use_private_agent: false
+      auto_deploy_to_staging: true

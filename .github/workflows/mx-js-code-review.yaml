@@ -1,0 +1,30 @@
+name: MX JS Code Review
+
+# Test-only (DO NOT MERGE). BEFORE = dx@main, AFTER = dx hardening stack.
+on:
+  push:
+    branches: [test/actions-hardening-matrix]
+    paths: [.matrix/js-code-review]
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: [.matrix/pr/**]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  before:
+    name: BEFORE (dx@main)
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: pagopa/dx/.github/workflows/js_code_review.yaml@main
+
+  after:
+    name: AFTER (dx hardening)
+    needs: before
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: pagopa/dx/.github/workflows/js_code_review.yaml@test/actions-hardening-matrix

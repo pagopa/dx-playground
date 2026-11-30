@@ -1,0 +1,47 @@
+name: MX Release v2
+
+# Test-only (DO NOT MERGE). BEFORE = dx@main, AFTER = dx hardening stack.
+# push: "skip" mode; pull_request: "warn-pr" mode. No publish is possible
+# here: the only publisher is a dry-run probe and no merged Version Packages
+# PR exists.
+on:
+  push:
+    branches: [test/actions-hardening-matrix]
+    paths: [.matrix/release-v2]
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: [.matrix/pr/**]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  before:
+    name: BEFORE (dx@main)
+    permissions:
+      contents: write
+      id-token: write
+      packages: write
+      pull-requests: write
+    uses: pagopa/dx/.github/workflows/release-v2.yaml@main
+    with:
+      environment: bootstrapper-dev-cd
+    secrets:
+      app-client-id: ${{ secrets.GH_APP_CLIENT_ID }}
+      app-private-key: ${{ secrets.GH_APP_KEY }}
+
+  after:
+    name: AFTER (dx hardening)
+    needs: before
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+      id-token: write
+      packages: write
+      pull-requests: write
+    uses: pagopa/dx/.github/workflows/release-v2.yaml@test/actions-hardening-matrix
+    with:
+      environment: bootstrapper-dev-cd
+    secrets:
+      app-client-id: ${{ secrets.GH_APP_CLIENT_ID }}
+      app-private-key: ${{ secrets.GH_APP_KEY }}

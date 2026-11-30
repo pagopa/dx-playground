@@ -1,0 +1,53 @@
+name: MX Container App
+
+# Test-only (DO NOT MERGE). BEFORE = dx@main, AFTER = dx hardening stack.
+# Redeploys an existing image tag (no build, no push): a revision no-op.
+# enable_auto_deploy=true exercises the auto-approve job (GH_TOKEN_DEPLOYMENT_APPROVAL).
+on:
+  push:
+    branches: [test/actions-hardening-matrix]
+    paths: [.matrix/containerapp]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  before:
+    name: BEFORE (dx@main)
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      packages: write
+    uses: pagopa/dx/.github/workflows/release-azure-containerapp-v1.yaml@main
+    secrets: inherit
+    with:
+      dockerfile_path: ./apps/go-hello-world/Dockerfile
+      dockerfile_context: ./apps/go-hello-world
+      docker_image_name: ${{ github.repository }}/go-hello-world
+      docker_image_tag: sha-6bf5b48
+      container_app: dx-d-itn-playground-go-ca-01
+      resource_group_name: dx-d-itn-github-runner-rg-01
+      environment: app-dev
+      enable_auto_deploy: true
+
+  after:
+    name: AFTER (dx hardening)
+    needs: before
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      packages: write
+    uses: pagopa/dx/.github/workflows/release-azure-containerapp-v1.yaml@test/actions-hardening-matrix
+    secrets: inherit
+    with:
+      dockerfile_path: ./apps/go-hello-world/Dockerfile
+      dockerfile_context: ./apps/go-hello-world
+      docker_image_name: ${{ github.repository }}/go-hello-world
+      docker_image_tag: sha-6bf5b48
+      container_app: dx-d-itn-playground-go-ca-01
+      resource_group_name: dx-d-itn-github-runner-rg-01
+      environment: app-dev
+      enable_auto_deploy: true

@@ -1,0 +1,56 @@
+name: MX Validate v2
+
+# Test-only (DO NOT MERGE). BEFORE = dx@main, AFTER = dx hardening stack.
+on:
+  push:
+    branches: [test/actions-hardening-matrix]
+    paths: [.matrix/validate]
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: [.matrix/pr/**]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  before:
+    name: BEFORE (dx@main)
+    permissions:
+      actions: read
+      contents: read
+      packages: read
+      pull-requests: write
+      id-token: write
+    uses: pagopa/dx/.github/workflows/validate-v2.yaml@main
+    secrets:
+      ARM_CLIENT_ID: ${{ secrets.ARM_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ secrets.ARM_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.ARM_SUBSCRIPTION_ID }}
+      AWS_REGION: ${{ secrets.AWS_REGION }}
+      ECR_PUBLIC_ROLE_ARN: ${{ secrets.ECR_PUBLIC_ROLE_ARN }}
+      GH_APP_CLIENT_ID: ${{ secrets.GH_APP_CLIENT_ID }}
+      GH_APP_INSTALLATION_ID: ${{ secrets.GH_APP_INSTALLATION_ID }}
+      GH_APP_KEY: ${{ secrets.GH_APP_KEY }}
+      ROLE_ARN: ${{ secrets.ROLE_ARN }}
+
+  after:
+    name: AFTER (dx hardening)
+    needs: before
+    if: ${{ !cancelled() }}
+    permissions:
+      actions: read
+      contents: read
+      packages: read
+      pull-requests: write
+      id-token: write
+    uses: pagopa/dx/.github/workflows/validate-v2.yaml@test/actions-hardening-matrix
+    secrets:
+      ARM_CLIENT_ID: ${{ secrets.ARM_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ secrets.ARM_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.ARM_SUBSCRIPTION_ID }}
+      AWS_REGION: ${{ secrets.AWS_REGION }}
+      ECR_PUBLIC_ROLE_ARN: ${{ secrets.ECR_PUBLIC_ROLE_ARN }}
+      GH_APP_CLIENT_ID: ${{ secrets.GH_APP_CLIENT_ID }}
+      GH_APP_INSTALLATION_ID: ${{ secrets.GH_APP_INSTALLATION_ID }}
+      GH_APP_KEY: ${{ secrets.GH_APP_KEY }}
+      ROLE_ARN: ${{ secrets.ROLE_ARN }}
