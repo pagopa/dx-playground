@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   code_review_dev:
-    uses: pagopa/dx/.github/workflows/infra_plan.yaml@main
+    uses: pagopa/dx/.github/workflows/infra_plan.yaml@9a56be43b06ab57f0622dc4daf94869ff7c4cb08 # main
     name: Code Review Infra Plan
     secrets: inherit
     with:

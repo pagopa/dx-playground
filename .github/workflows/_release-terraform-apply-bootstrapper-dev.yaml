@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   release:
-    uses: pagopa/dx/.github/workflows/release-terraform-bootstrapper-v1.yaml@main
+    uses: pagopa/dx/.github/workflows/release-terraform-bootstrapper-v1.yaml@9a56be43b06ab57f0622dc4daf94869ff7c4cb08 # main
     name: Release Bootstrapper (dev)
     secrets: inherit
     with:
