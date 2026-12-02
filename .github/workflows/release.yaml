@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false
 
       - name: Node Setup
-        uses: pagopa/dx/.github/actions/node-setup@main
+        uses: pagopa/dx/.github/actions/node-setup@9a56be43b06ab57f0622dc4daf94869ff7c4cb08 # main
 
       - name: Install dependencies
         run: pnpm install

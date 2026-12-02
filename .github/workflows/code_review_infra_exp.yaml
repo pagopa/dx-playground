@@ -170,11 +170,11 @@ jobs:
           path: infra/
 
       - name: Azure Login
-        uses: pagopa/dx/.github/actions/azure-login@main
+        uses: pagopa/dx/.github/actions/azure-login@9a56be43b06ab57f0622dc4daf94869ff7c4cb08 # main
 
       - name: Terraform Setup
         id: set-terraform-version
-        uses: pagopa/dx/.github/actions/terraform-setup@main
+        uses: pagopa/dx/.github/actions/terraform-setup@9a56be43b06ab57f0622dc4daf94869ff7c4cb08 # main
 
       - name: Terraform Init
         working-directory: ${{ steps.directory.outputs.dir }}

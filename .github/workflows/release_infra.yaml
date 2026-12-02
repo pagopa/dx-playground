@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   release_dev:
-    uses: pagopa/dx/.github/workflows/infra_apply.yaml@main
+    uses: pagopa/dx/.github/workflows/infra_apply.yaml@9a56be43b06ab57f0622dc4daf94869ff7c4cb08 # main
     name: Release Infrastructure
     secrets: inherit
     with:

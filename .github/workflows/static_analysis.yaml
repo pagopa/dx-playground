@@ -12,7 +12,7 @@ on:
 
 jobs:
   tf_analysis:
-    uses: pagopa/dx/.github/workflows/static_analysis.yaml@main
+    uses: pagopa/dx/.github/workflows/static_analysis.yaml@9a56be43b06ab57f0622dc4daf94869ff7c4cb08 # main
     name: Terraform Validation
     secrets: inherit
     with:
